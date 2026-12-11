@@ -18,13 +18,15 @@ public class TenantManagerConfiguration {
     public TenantManager tenantManager(TenantAbilityCheckerProvisioner abilityCheckerProvisioner,
                                        TenantDatabaseProvisioner databaseProvisioner,
                                        TenantConfigProvisioner configProvisioner,
-                                       TenantListProvisioner tenantListProvisioner) {
+                                       TenantListProvisioner tenantListProvisioner,
+                                       TenantTopicConsumersProvisioner topicConsumersProvisioner) {
 
         TenantManager manager = TenantManager.builder()
             .service(abilityCheckerProvisioner)
             .service(tenantListProvisioner)
             .service(configProvisioner)
             .service(databaseProvisioner)
+            .service(topicConsumersProvisioner)
             .build();
         log.info("Configured tenant manager: {}", manager);
         return manager;

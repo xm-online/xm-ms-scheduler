@@ -33,12 +33,14 @@ public class TenantManagerConfigurationUnitTest extends AbstractUnitTest {
     private TenantConfigProvisioner configProvisioner;
     @Mock
     private TenantListProvisioner tenantListProvisioner;
+    @Mock
+    private TenantTopicConsumersProvisioner topicConsumersProvisioner;
 
     @BeforeEach
     public void setup() {
         MockitoAnnotations.initMocks(this);
         tenantManager = configuration.tenantManager(abilityCheckerProvisioner, databaseProvisioner,
-            configProvisioner, tenantListProvisioner);
+            configProvisioner, tenantListProvisioner, topicConsumersProvisioner);
     }
 
     @Test
@@ -48,15 +50,18 @@ public class TenantManagerConfigurationUnitTest extends AbstractUnitTest {
 
         InOrder inOrder = Mockito.inOrder(abilityCheckerProvisioner,
             tenantListProvisioner,
-            databaseProvisioner);
+            databaseProvisioner,
+            topicConsumersProvisioner);
 
         inOrder.verify(abilityCheckerProvisioner).createTenant(any(Tenant.class));
         inOrder.verify(tenantListProvisioner).createTenant(any(Tenant.class));
         inOrder.verify(databaseProvisioner).createTenant(any(Tenant.class));
+        inOrder.verify(topicConsumersProvisioner).createTenant(any(Tenant.class));
 
         verifyNoMoreInteractions(abilityCheckerProvisioner,
             tenantListProvisioner,
-            databaseProvisioner);
+            databaseProvisioner,
+            topicConsumersProvisioner);
     }
 
 }
