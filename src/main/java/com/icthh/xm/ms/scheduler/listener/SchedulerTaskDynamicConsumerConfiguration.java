@@ -82,6 +82,7 @@ public class SchedulerTaskDynamicConsumerConfiguration implements DynamicConsume
         TopicConfig topicConfig = new TopicConfig();
         topicConfig.setBackOffPeriod(30_000L);
         topicConfig.setRetriesCount(3);
+        topicConfig.setAutoCreateTopic(true);
         return topicConfig;
     }
 }
