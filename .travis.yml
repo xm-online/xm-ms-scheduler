@@ -46,3 +46,4 @@ branches:
     only:
         - master
         - main
+        - fix_typo_in_readme
