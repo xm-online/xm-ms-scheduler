@@ -155,7 +155,8 @@ public class SchedulingManagerIntTest extends AbstractSpringBootTest {
 
         initScheduling(task);
 
-        waitAndDeleteTask(300 * 5, task);
+        // delete between run #5 (~1200ms) and run #6 (~1500ms) to avoid timing race on slow CI
+        waitAndDeleteTask(300 * 4 + 150, task);
 
         expectRunAndExpiryCounts(task, 5, 0);
 
