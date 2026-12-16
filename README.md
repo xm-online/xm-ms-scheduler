@@ -26,7 +26,7 @@ By default when you start this micro service with dev profile it uses property
 In case you need to send scheduled messages to real kafka destination do the following: 
 
 1. Turn on stream binding in application properties: `application.stream-binding-enabled = true`
-2. Run kafka. the easies way to do it is: 
+2. Run kafka. the easiest way to do it is: 
    ```
    docker run --name kafka -p 2181:2181 -p 9092:9092 --env ADVERTISED_HOST=localhost --env ADVERTISED_PORT=9092 spotify/kafka
    ```
